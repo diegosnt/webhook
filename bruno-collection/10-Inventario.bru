@@ -1,0 +1,39 @@
+meta {
+  name: 10. Webhook - Actualización de Inventario
+  type: http
+  seq: 10
+}
+
+post {
+  url: http://localhost:5286/webhook
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Webhook-Token: mi-token-super-secreto-2024
+}
+
+body:json {
+  {
+    "evento": "inventario_actualizado",
+    "timestamp": "2024-01-03T14:15:00Z",
+    "datos": {
+      "productoId": "PROD-555",
+      "sku": "LAP-HP-15",
+      "cantidadAnterior": 50,
+      "cantidadActual": 35,
+      "almacen": "Bodega Central",
+      "razon": "venta"
+    }
+  }
+}
+
+docs {
+  Ejemplo de webhook de actualización de inventario.
+  
+  Simula un webhook de un sistema de gestión de inventario notificando cambios en stock.
+  
+  Resultado esperado: 200 OK
+}

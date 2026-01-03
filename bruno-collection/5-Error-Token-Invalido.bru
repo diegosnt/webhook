@@ -1,0 +1,28 @@
+meta {
+  name: 5. Error - Token Inválido
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:5286/webhook
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Webhook-Token: mi-token-super-secreto-2025
+}
+
+body:json {
+  {
+    "evento": "test"
+  }
+}
+
+docs {
+  Este request debería fallar con 401 Unauthorized porque el token es incorrecto.
+  
+  Resultado esperado: 401 con mensaje de error.
+}

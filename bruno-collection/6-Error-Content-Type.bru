@@ -1,0 +1,26 @@
+meta {
+  name: 6. Error - Content-Type Inválido
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:5286/webhook
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: text/plain
+  X-Webhook-Token: mi-token-super-secreto-2024
+}
+
+body:text {
+  Texto plano que no es JSON
+}
+
+docs {
+  Este request debería fallar con 415 Unsupported Media Type porque el Content-Type no es application/json.
+  
+  Resultado esperado: 415 con mensaje de error.
+}

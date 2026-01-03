@@ -1,0 +1,43 @@
+meta {
+  name: 9. Webhook - Notificación de Pago
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://localhost:5286/webhook
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Webhook-Token: mi-token-super-secreto-2024
+}
+
+body:json {
+  {
+    "evento": "pago_recibido",
+    "timestamp": "2024-01-03T12:30:00Z",
+    "datos": {
+      "transaccionId": "TXN-789456",
+      "monto": 250.75,
+      "moneda": "USD",
+      "metodoPago": "tarjeta_credito",
+      "estado": "aprobado",
+      "cliente": {
+        "id": "CLI-12345",
+        "nombre": "María García",
+        "email": "maria@example.com"
+      }
+    }
+  }
+}
+
+docs {
+  Ejemplo realista de webhook de notificación de pago procesado.
+  
+  Simula un webhook que podrías recibir de un procesador de pagos como Stripe o PayPal.
+  
+  Resultado esperado: 200 OK
+}

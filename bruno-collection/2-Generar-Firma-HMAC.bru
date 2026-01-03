@@ -1,0 +1,24 @@
+meta {
+  name: 2. Generar Firma HMAC
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:5286/webhook/generate-signature?payload={"evento":"test","id":123}
+  body: none
+  auth: none
+}
+
+params:query {
+  payload: {"evento":"test","id":123}
+}
+
+docs {
+  Endpoint de utilidad para generar la firma HMAC de un payload.
+  
+  Copia el valor de 'signature' de la respuesta para usarlo en el siguiente request.
+  
+  IMPORTANTE: El payload en el query string debe coincidir exactamente con el payload
+  que enviarás en el webhook (mismo formato, espacios, orden de propiedades).
+}

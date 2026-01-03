@@ -1,0 +1,22 @@
+meta {
+  name: 8. Error - Payload Vacío
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/webhook
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Webhook-Token: {{token}}
+}
+
+docs {
+  Este request debería fallar con 400 Bad Request porque el payload está vacío.
+
+  Resultado esperado: 400 con mensaje de error.
+}

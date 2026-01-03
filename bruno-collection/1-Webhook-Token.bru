@@ -1,0 +1,48 @@
+meta {
+  name: 1. Webhook con Token (Método Simple)
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:5286/webhook
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Webhook-Token: mi-token-super-secreto-2024
+}
+
+body:json {
+  {
+    "evento": "pedido_creado",
+    "datos": {
+      "orderId": 12345,
+      "cliente": "Juan Pérez",
+      "total": 150.50,
+      "productos": [
+        {
+          "id": 1,
+          "nombre": "Laptop",
+          "cantidad": 1,
+          "precio": 120.00
+        },
+        {
+          "id": 2,
+          "nombre": "Mouse",
+          "cantidad": 2,
+          "precio": 15.25
+        }
+      ]
+    }
+  }
+}
+
+docs {
+  Ejemplo de webhook usando token simple en el header X-Webhook-Token.
+  Este es el método más fácil para pruebas locales.
+  
+  Resultado esperado: 200 OK
+}

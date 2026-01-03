@@ -1,0 +1,27 @@
+meta {
+  name: 4. Error - Sin Autenticación
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:5286/webhook
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "evento": "test"
+  }
+}
+
+docs {
+  Este request debería fallar con 401 Unauthorized porque no incluye ni token ni firma HMAC.
+  
+  Resultado esperado: 401 con mensaje de error.
+}
